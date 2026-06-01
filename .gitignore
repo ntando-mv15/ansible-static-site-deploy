@@ -1,0 +1,58 @@
+# ========================
+# Terraform
+# ========================
+
+# Local state files — can contain secrets, never commit
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files with real values
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# ========================
+# Ansible
+# ========================
+
+# Real inventory with actual IP addresses
+inventory.ini
+
+# Retry files created on playbook failure
+*.retry
+
+# Vault password files
+.vault_pass
+vault_pass.txt
+
+# ========================
+# SSH Keys
+# ========================
+
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+*.key
+!*.pub
+
+# ========================
+# Editor and OS
+# ========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
