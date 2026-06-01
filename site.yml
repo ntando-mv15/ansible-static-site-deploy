@@ -1,0 +1,64 @@
+---
+- name: Configure Web Servers
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start and enable nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+
+- name: Deploy Static Website Content
+  hosts: web
+  become: true
+
+  handlers:
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded
+
+  tasks:
+
+    - name: Push index.html to web servers
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+      notify: Reload nginx
+
+
+- name: Verify Web Servers Are Responding
+  hosts: localhost
+  connection: local
+
+  tasks:
+
+    - name: Check each web server returns HTTP 200
+      uri:
+        url: "http://{{ item }}"
+        method: GET
+        status_code: 200
+      loop:
+        - 3.83.26.181
+        - 3.235.153.247
+        - 13.218.162.108
+        - 44.222.163.143
+      register: result
+
+    - name: Show response status for each server
+      debug:
+        msg: "{{ item.item }} responded with status {{ item.status }}"
+      loop: "{{ result.results }}"
